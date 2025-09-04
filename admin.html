@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin — Caprio Fashion</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">
+                <div class="logo">Caprio</div>
+            </a></div>
+    </header>
+    <main class="container">
+        <div class="card">
+            <h2>Admin Panel</h2>
+            <div id="adminArea">Loading...</div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+        async function loadAdmin() {
+            const res = await api('/api/me');
+            if (!res.ok) { alert('Please log in as admin'); location.href = '/login.html'; return; }
+            const { user } = await res.json();
+            if (!user.is_admin) { alert('Admin required'); location.href = '/'; return; }
+            document.getElementById('adminArea').innerHTML = `
+    <div style="display:flex;gap:12px;align-items:center">
+      <button id="seed" class="btn">Seed Demo Products</button>
+      <button id="refresh" class="btn secondary">Refresh Products</button>
+      <button class="btn" onclick="logout()">Logout</button>
+    </div>
+    <div id="prodList" style="margin-top:12px"></div>
+    <div style="margin-top:12px">
+      <h4>Add / Edit Product</h4>
+      <form id="prodForm">
+        <input name="id" type="hidden" />
+        <input name="name" placeholder="Name" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="slug" placeholder="slug" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="price" placeholder="price" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="images" placeholder="image URLs comma separated" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="colors" placeholder='colors JSON e.g. [{"name":"Navy","hex":"#123"}]' style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="category" placeholder="category" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <input name="age_group" placeholder="age_group" style="width:100%;padding:8px;margin-bottom:6px"/><br/>
+        <textarea name="description" placeholder="description" style="width:100%;padding:8px;margin-bottom:6px"></textarea><br/>
+        <button class="btn" type="submit">Save Product</button>
+      </form>
+    </div>
+  `;
+            document.getElementById('seed').onclick = async () => {
+                await api('/api/admin/seed-demo', { method: 'POST' });
+                await refresh();
+            };
+            document.getElementById('refresh').onclick = refresh;
+            document.getElementById('prodForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const form = e.target;
+                const data = {
+                    name: form.name.value,
+                    slug: form.slug.value,
+                    description: form.description.value,
+                    price: parseFloat(form.price.value),
+                    images: form.images.value.split(',').map(s => s.trim()).filter(Boolean),
+                    colors: (() => {
+                        try { return JSON.parse(form.colors.value || '[]'); } catch { return []; }
+                    })(),
+                    category: form.category.value,
+                    age_group: form.age_group.value
+                };
+                if (form.id.value) {
+                    await api('/api/admin/products/' + form.id.value, { method: 'PUT', body: JSON.stringify(data), headers: {} });
+                    alert('Updated');
+                    form.reset();
+                    await refresh();
+                } else {
+                    const res = await api('/api/admin/products', { method: 'POST', body: JSON.stringify(data), headers: {} });
+                    if (res.ok) { alert('Created'); form.reset(); await refresh(); }
+                    else alert('Error creating');
+                }
+            };
+            await refresh();
+        }
+
+        async function refresh() {
+            const prods = await fetchProducts({});
+            const list = document.getElementById('prodList');
+            list.innerHTML = '';
+            prods.forEach(p => {
+                const el = document.createElement('div'); el.style.display = 'flex'; el.style.justifyContent = 'space-between'; el.style.alignItems = 'center'; el.style.padding = '8px 0';
+                el.innerHTML = `<div><strong>${p.name}</strong> <div class="small">${p.category} · ₹${(p.price || 0).toFixed(2)}</div></div>`;
+                const actions = document.createElement('div');
+                const edit = document.createElement('button'); edit.className = 'btn small'; edit.textContent = 'Edit';
+                edit.onclick = () => {
+                    const f = document.querySelector('#prodForm');
+                    f.id.value = p.id; f.name.value = p.name; f.slug.value = p.slug; f.price.value = p.price; f.images.value = (p.images || []).join(', '); f.colors.value = JSON.stringify(p.colors || []); f.category.value = p.category; f.age_group.value = p.age_group; f.description.value = p.description || '';
+                };
+                const del = document.createElement('button'); del.className = 'btn secondary small'; del.textContent = 'Delete';
+                del.onclick = async () => {
+                    if (!confirm('Delete product?')) return;
+                    await api('/api/admin/products/' + p.id, { method: 'DELETE' });
+                    await refresh();
+                };
+                actions.appendChild(edit); actions.appendChild(del);
+                el.appendChild(actions);
+                list.appendChild(el);
+            });
+        }
+
+        loadAdmin();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Caprio Fashion — Built for Play. Styled for Life.</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <div class="logo">Caprio</div>
+                <div>
+                    <div style="font-weight:700">Caprio Fashion</div>
+                    <div style="font-size:12px;color:var(--muted)">Built for Play. Styled for Life.</div>
+                </div>
+            </a>
+            <nav class="nav">
+                <a href="/products.html">Shop</a>
+                <a href="/products.html?category=Graphic%20Tees">By Category</a>
+                <a href="/products.html?age_group=Little%20Kid">By Age</a>
+                <a href="/logbook.html">The Logbook</a>
+                <a href="/about.html">Our Story</a>
+            </nav>
+            <div class="icons">
+                <a class="icon-btn" href="/search.html">🔍</a>
+                <a class="icon-btn" href="/account.html">👤</a>
+                <a class="icon-btn" href="/login.html">❤️</a>
+                <a class="icon-btn" href="/cart.html">🛒</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-left">
+                <div class="kicker">Kids who play, clothes that keep up</div>
+                <h1>Clothes That Can Keep Up.</h1>
+                <p>Durable fabrics, kid-approved comfort, and styles they'll actually want to wear.</p>
+                <div class="hero-buttons">
+                    <a class="btn" href="/products.html">Shop New Arrivals</a>
+                    <a class="btn secondary" href="/logbook.html">Explore The Adventure Kit</a>
+                </div>
+
+                <div style="margin-top:24px">
+                    <h3 class="kicker">The Fan Favorites</h3>
+                    <div class="carousel" id="best-sellers"></div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <!-- a placeholder video / image -->
+                <img src="https://images.unsplash.com/photo-1545987790-30bcf5f6b36b?w=1000&q=80"
+                    style="width:100%;border-radius:12px;box-shadow:var(--shadow)" alt="kids playing">
+            </div>
+        </section>
+
+        <section class="container" style="margin-top:26px">
+            <h3 class="kicker">Dress for the Day's Adventure</h3>
+            <div class="grid" id="category-showcase">
+                <!-- four cards -->
+            </div>
+        </section>
+
+        <section class="container" style="margin-top:26px">
+            <div class="card">
+                <h3 class="kicker">The Ember & Bolt Promise</h3>
+                <div style="display:flex;gap:12px;margin-top:12px">
+                    <div style="flex:1">
+                        <strong>Durability Tested</strong>
+                        <p class="small">Our signature fabrics tested against abrasion, stretching, and 100+ wash
+                            cycles.</p>
+                    </div>
+                    <div style="flex:1">
+                        <strong>Consciously Crafted</strong>
+                        <p class="small">Organic cotton and recycled materials wherever possible.</p>
+                    </div>
+                    <div style="flex:1">
+                        <strong>Kid-Approved Comfort</strong>
+                        <p class="small">Tagless neck, soft seams, and flexible fits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="margin-top:26px">
+            <div class="card"
+                style="background-image:linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1542103749-1a88f2b4f0b4?w=1200&q=80'); background-size:cover; color:white; padding:40px">
+                <h2>The Logbook: Style for the Storytellers</h2>
+                <p>Get inspired with our latest looks, style guides for the season, and stories from our community.</p>
+                <a class="btn" href="/logbook.html">Explore The Logbook</a>
+            </div>
+        </section>
+
+        <section class="container" style="margin-top:26px">
+            <div class="card">
+                <h3 class="kicker">Spotted in the Wild <small>#EmberAndBolt</small></h3>
+                <p class="small">Share your adventures for a chance to be featured!</p>
+                <!-- placeholder grid for instagram shots -->
+                <div class="grid" id="insta-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Help</h4>
+                <ul style="list-style:none;padding:0">
+                    <li><a href="/contact.html">Contact Us</a></li>
+                    <li><a href="/faq.html">FAQ</a></li>
+                    <li><a href="/shipping.html">Shipping & Orders</a></li>
+                    <li><a href="/returns.html">Returns</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>About E&B</h4>
+                <ul style="list-style:none;padding:0">
+                    <li><a href="/about.html">Our Story</a></li>
+                    <li><a href="/sustainability.html">Sustainability</a></li>
+                    <li><a href="/careers.html">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul style="list-style:none;padding:0">
+                    <li><a href="/logbook.html">The Logbook</a></li>
+                    <li><a href="/ambassadors.html">Ambassadors</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Stay Connected</h4>
+                <p>Get 15% off your first order.</p>
+                <form onsubmit="event.preventDefault(); alert('Thanks!');">
+                    <input placeholder="Email address"
+                        style="padding:10px;border-radius:8px;border:1px solid #ddd;width:100%;margin-bottom:8px" />
+                    <button class="btn" type="submit">Sign Up</button>
+                </form>
+                <div style="margin-top:12px">
+                    <a href="#" style="margin-right:8px">Instagram</a>
+                    <a href="#" style="margin-right:8px">Facebook</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:12px;color:var(--muted)">© 2025 Caprio Fashion | <a href="#">Privacy
+                Policy</a> | <a href="#">Terms of Service</a></div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        /* populate demo sections */
+        document.addEventListener('DOMContentLoaded', async () => {
+            // category cards
+            const cats = [
+                { title: 'Graphic Tees', caption: 'Soft, breathable, and full of personality.', btn: 'Shop Tees', img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900&q=80', link: '/products.html?category=Graphic%20Tees' },
+                { title: 'Play-Proof Bottoms', caption: 'Reinforced knees for endless adventures.', btn: 'Shop Jeans & Trousers', img: 'https://images.unsplash.com/photo-1520975688697-6a5a27f3f1a8?w=900&q=80', link: '/products.html?category=Shorts%20%26%20Joggers' },
+                { title: 'Cozy Layers', caption: 'For chilly mornings and cool evenings.', btn: 'Shop Hoodies & Sweaters', img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900&q=80', link: '/products.html?category=Hoodies%20%26%20Sweatshirts' },
+                { title: 'The Action Collection', caption: 'Moisture-wicking gear for non-stop action.', btn: 'Shop Activewear', img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80', link: '/products.html?category=Activewear' }
+            ];
+            const container = document.getElementById('category-showcase');
+            cats.forEach(c => {
+                const d = document.createElement('div'); d.className = 'card category-card';
+                d.innerHTML = `<img src="${c.img}" alt="${c.title}"><h4>${c.title}</h4><p class="small">${c.caption}</p><a class="btn small" href="${c.link}">${c.btn}</a>`;
+                container.appendChild(d);
+            });
+
+            // best sellers: fetch from API
+            try {
+                const prods = await fetchProducts({ sort: 'newest' });
+                const el = document.getElementById('best-sellers');
+                (prods.slice(0, 6)).forEach(p => el.appendChild(createProductCard(p)));
+            } catch (e) {
+                console.warn('could not fetch products', e);
+            }
+
+            // instagram grid placeholders
+            const ig = document.getElementById('insta-grid');
+            for (let i = 0; i < 4; i++) {
+                const img = document.createElement('img'); img.src = `https://images.unsplash.com/photo-15${i}11?w=600&q=80`;
+                img.style.width = '100%'; img.style.height = '140px'; img.style.objectFit = 'cover'; img.style.borderRadius = '8px';
+                ig.appendChild(img);
+            }
+        });
+    </script>
+</body>
+
+</html>

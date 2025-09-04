@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account — Caprio Fashion</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner"><a class="brand" href="/">
+                <div class="logo">Caprio</div>
+            </a></div>
+    </header>
+    <main class="container">
+        <div id="accountCard" class="card">Loading...</div>
+    </main>
+    <script src="app.js"></script>
+    <script>
+        async function load() {
+            const res = await api('/api/me');
+            if (!res.ok) {
+                document.getElementById('accountCard').innerHTML = `<div class="center"><p>Please <a href="/login.html">log in</a>.</p></div>`;
+                return;
+            }
+            const { user } = await res.json();
+            document.getElementById('accountCard').innerHTML = `
+    <h2>Welcome, ${user.name || user.email}</h2>
+    <p>Email: ${user.email}</p>
+    <p>Member since: ${new Date(user.created_at || Date.now()).toLocaleDateString()}</p>
+    <div style="margin-top:12px"><button class="btn" onclick="logout()">Sign out</button></div>
+    ${user.is_admin ? '<div style="margin-top:12px"><a class="btn secondary" href="/admin.html">Admin Panel</a></div>' : ''}
+  `;
+        }
+        load();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graphic Tees — Caprio Fashion</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/">
+                <div class="logo">Caprio</div>
+                <div>
+                    <div style="font-weight:700">Caprio Fashion</div>
+                </div>
+            </a>
+            <nav class="nav"><a href="/">Home</a></nav>
+            <div class="icons"><a class="icon-btn" href="/account.html">👤</a><a class="icon-btn"
+                    href="/cart.html">🛒</a></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 id="page-title">Graphic Tees</h2>
+        <p id="page-desc">Express their personality with our super-soft 100% organic cotton graphic tees.</p>
+
+        <div style="display:flex;gap:18px;margin-top:12px">
+            <div style="width:220px">
+                <div class="card">
+                    <h4>Filters</h4>
+                    <div>
+                        <label>Size</label><br />
+                        <div><input type="checkbox" /> 2T <input type="checkbox" /> 3T</div>
+                    </div>
+                    <div style="margin-top:10px">
+                        <label>Theme</label><br />
+                        <div><input type="checkbox" /> Dinosaurs <br /><input type="checkbox" /> Space</div>
+                    </div>
+                </div>
+            </div>
+            <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div><label>Sort By:</label>
+                        <select id="sort">
+                            <option value="">Newest</option>
+                            <option value="price_asc">Price (Low-High)</option>
+                            <option value="price_desc">Price (High-Low)</option>
+                        </select>
+                    </div>
+                    <div><input id="search" placeholder="Search products..."
+                            style="padding:8px;border-radius:8px;border:1px solid #ddd" /><button class="btn"
+                            id="searchBtn">Search</button></div>
+                </div>
+
+                <div style="margin-top:18px" id="products-grid" class="grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(location.search);
+            const q = {};
+            if (params.get('category')) q.category = params.get('category');
+            if (params.get('age_group')) q.age_group = params.get('age_group');
+            async function load() {
+                const prods = await fetchProducts(q);
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = '';
+                prods.forEach(p => grid.appendChild(createProductCard(p)));
+            }
+            document.getElementById('searchBtn').onclick = async () => {
+                const val = document.getElementById('search').value.trim();
+                q.q = val;
+                await load();
+            };
+            document.getElementById('sort').onchange = async function () {
+                q.sort = this.value;
+                await load();
+            };
+            await load();
+        });
+    </script>
+</body>
+
+</html>
